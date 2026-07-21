@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 460" role="img" aria-labelledby="titreIllustration">
+  <title id="titreIllustration">Illustration d'un camion de livraison rose PinkMove sur une route</title>
+
+  <!-- Fond dégradé rose clair -->
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fce7f3" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+  <rect width="600" height="460" rx="28" fill="url(#fond)" />
+
+  <!-- Route -->
+  <rect x="0" y="360" width="600" height="10" fill="#f9a8d4" opacity="0.5" />
+
+  <!-- Lignes de vitesse -->
+  <rect x="60" y="180" width="70" height="8" rx="4" fill="#f9a8d4" />
+  <rect x="40" y="210" width="50" height="8" rx="4" fill="#f9a8d4" />
+  <rect x="70" y="240" width="60" height="8" rx="4" fill="#f9a8d4" />
+
+  <!-- Caisse du camion -->
+  <rect x="220" y="150" width="230" height="170" rx="18" fill="#ec4899" />
+  <rect x="240" y="175" width="190" height="60" rx="10" fill="#ffffff" opacity="0.18" />
+
+  <!-- Colis dessiné sur la caisse -->
+  <rect x="300" y="230" width="70" height="55" rx="8" fill="#ffffff" />
+  <line x1="335" y1="230" x2="335" y2="285" stroke="#be185d" stroke-width="4" />
+  <line x1="300" y1="257" x2="370" y2="257" stroke="#be185d" stroke-width="4" />
+
+  <!-- Cabine du camion -->
+  <path d="M450 230 h70 a18 18 0 0 1 18 18 v54 a18 18 0 0 1 -18 18 h-70 z" fill="#be185d" />
+  <rect x="465" y="248" width="40" height="34" rx="6" fill="#fce7f3" />
+
+  <!-- Roues -->
+  <circle cx="280" cy="330" r="30" fill="#1f2937" />
+  <circle cx="280" cy="330" r="12" fill="#f9fafb" />
+  <circle cx="470" cy="330" r="30" fill="#1f2937" />
+  <circle cx="470" cy="330" r="12" fill="#f9fafb" />
+
+  <!-- Cœur (touche chaleureuse de la marque) -->
+  <path d="M170 120 c-10 -14 -34 -14 -34 6 c0 18 34 34 34 34 s34 -16 34 -34 c0 -20 -24 -20 -34 -6 z" fill="#ec4899" />
+</svg>

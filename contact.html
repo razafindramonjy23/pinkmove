@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contactez PinkMove pour toute demande de devis ou d'information." />
+  <title>Contact - PinkMove</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===================== EN-TÊTE / NAVIGATION ===================== -->
+  <header class="entete">
+    <div class="container nav-barre">
+      <a href="index.html" class="logo">
+        <span class="logo-icone">🚚</span>
+        Pink<span class="logo-rose">Move</span>
+      </a>
+
+      <button class="menu-toggle" aria-label="Ouvrir le menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav-liens">
+        <a href="index.html">Accueil</a>
+        <a href="services.html">Nos services</a>
+        <a href="contact.html" class="actif">Contact</a>
+        <a href="contact.html" class="btn btn-principal">Demander un devis</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== EN-TÊTE DE PAGE ===================== -->
+    <section class="page-entete">
+      <div class="container">
+        <h1>Contactez-nous</h1>
+        <p>Une question, un projet de transport ? Notre équipe vous répond rapidement.</p>
+      </div>
+    </section>
+
+    <!-- ===================== COORDONNÉES + FORMULAIRE ===================== -->
+    <section class="section">
+      <div class="container contact-grille">
+
+        <!-- Coordonnées fictives de l'entreprise -->
+        <div class="contact-infos">
+          <article class="carte">
+            <span class="carte-icone">📧</span>
+            <h3>Email</h3>
+            <p>contact@pinkmove.fr</p>
+          </article>
+
+          <article class="carte">
+            <span class="carte-icone">📞</span>
+            <h3>Téléphone</h3>
+            <p>01 23 45 67 89</p>
+          </article>
+
+          <article class="carte">
+            <span class="carte-icone">📍</span>
+            <h3>Adresse</h3>
+            <p>12 rue de la Logistique, 75000 Paris</p>
+          </article>
+        </div>
+
+        <!-- Formulaire de contact (démonstration, sans envoi réel : voir script.js) -->
+        <form class="formulaire">
+          <div class="champ">
+            <label for="nom">Nom complet</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required />
+          </div>
+
+          <div class="champ">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" name="email" placeholder="vous@exemple.fr" required />
+          </div>
+
+          <div class="champ">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Décrivez votre besoin..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-principal">Envoyer le message</button>
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIED DE PAGE ===================== -->
+  <footer class="pied-page">
+    <div class="container">
+      <div class="pied-contenu">
+        <div>
+          <p class="pied-logo">PinkMove</p>
+          <p class="pied-slogan">Rapide. Fiable. Toujours avec le sourire.</p>
+        </div>
+        <nav class="pied-liens">
+          <a href="index.html">Accueil</a>
+          <a href="services.html">Nos services</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </div>
+      <p class="pied-copyright">© 2026 PinkMove. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <button class="retour-haut" aria-label="Retour en haut de la page">↑</button>
+
+  <!-- Petite notification affichée après l'envoi du formulaire (voir script.js) -->
+  <div class="notification"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

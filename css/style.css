@@ -1,0 +1,676 @@
+/* ==========================================================================
+   PINKMOVE - FEUILLE DE STYLE PRINCIPALE
+   Ce fichier contient TOUS les styles du site (couleurs, mise en page,
+   responsive...). Il est découpé en grandes sections faciles à retrouver.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. POLICE (Montserrat, hébergée localement dans /fonts)
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+}
+
+/* --------------------------------------------------------------------------
+   1. VARIABLES DE COULEURS
+   Astuce : pour changer la couleur rose du site, il suffit de modifier
+   les valeurs ci-dessous. Tout le site s'adaptera automatiquement.
+   -------------------------------------------------------------------------- */
+:root {
+  --rose-principal: #ec4899;
+  --rose-fonce: #be185d;
+  --rose-clair: #fce7f3;
+  --blanc: #ffffff;
+  --texte-fonce: #1f2937;
+  --fond-gris: #f9fafb;
+
+  --ombre-legere: 0 4px 16px rgba(190, 24, 93, 0.08);
+  --ombre-hover: 0 10px 24px rgba(190, 24, 93, 0.18);
+  --rayon-arrondi: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   2. RÉINITIALISATION DE BASE
+   On enlève les marges par défaut du navigateur pour partir sur une
+   base propre.
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* défilement doux quand on clique sur un lien d'ancre */
+}
+
+body {
+  font-family: "Montserrat", "Segoe UI", Arial, sans-serif;
+  color: var(--texte-fonce);
+  background-color: var(--blanc);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1150px;
+  margin: 0 auto; /* centre le contenu horizontalement */
+}
+
+/* --------------------------------------------------------------------------
+   3. TITRES DE SECTION (réutilisés sur plusieurs pages)
+   -------------------------------------------------------------------------- */
+.section-titre {
+  text-align: center;
+  max-width: 650px;
+  margin: 0 auto 3rem;
+}
+
+.section-titre h2 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.section-titre p {
+  color: #4b5563;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--rose-clair);
+  color: var(--rose-fonce);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. BOUTONS
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.9rem 1.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-principal {
+  background: var(--rose-principal);
+  color: var(--blanc);
+  box-shadow: var(--ombre-legere);
+}
+
+.btn-principal:hover {
+  background: var(--rose-fonce);
+  transform: translateY(-2px);
+  box-shadow: var(--ombre-hover);
+}
+
+.btn-secondaire {
+  background: var(--blanc);
+  color: var(--rose-fonce);
+  border-color: var(--rose-principal);
+}
+
+.btn-secondaire:hover {
+  background: var(--rose-clair);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   5. EN-TÊTE / NAVIGATION
+   -------------------------------------------------------------------------- */
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rose-clair);
+}
+
+.nav-barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--texte-fonce);
+}
+
+.logo .logo-icone {
+  font-size: 1.5rem;
+}
+
+.logo .logo-rose {
+  color: var(--rose-principal);
+}
+
+.nav-liens {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.nav-liens a {
+  font-weight: 500;
+  color: var(--texte-fonce);
+  transition: color 0.2s ease;
+}
+
+.nav-liens a:hover,
+.nav-liens a.actif {
+  color: var(--rose-principal);
+}
+
+/* Bouton "hamburger" pour le menu mobile (caché sur grand écran) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+}
+
+.menu-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--texte-fonce);
+  border-radius: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   6. SECTION HERO (grande bannière d'accueil)
+   -------------------------------------------------------------------------- */
+.hero {
+  background: linear-gradient(135deg, var(--rose-clair) 0%, var(--blanc) 60%);
+  padding: 5rem 0;
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-texte h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  margin-bottom: 1.2rem;
+}
+
+.hero-texte h1 span {
+  color: var(--rose-principal);
+}
+
+.hero-texte p {
+  color: #4b5563;
+  margin-bottom: 2rem;
+  max-width: 46ch;
+}
+
+.hero-boutons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-image img {
+  border-radius: 20px;
+  box-shadow: var(--ombre-hover);
+}
+
+/* --------------------------------------------------------------------------
+   7. SECTION "À PROPOS" + CARTES D'AVANTAGES
+   -------------------------------------------------------------------------- */
+.section {
+  padding: 5rem 0;
+}
+
+.section-alt {
+  background: var(--fond-gris);
+}
+
+.cartes-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.carte {
+  background: var(--blanc);
+  border-radius: var(--rayon-arrondi);
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  box-shadow: var(--ombre-legere);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-hover);
+}
+
+.carte-icone {
+  font-size: 2.2rem;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.carte h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.15rem;
+}
+
+.carte p {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   7bis. GALERIE PHOTO (page d'accueil)
+   -------------------------------------------------------------------------- */
+.galerie-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.galerie-item {
+  border-radius: var(--rayon-arrondi);
+  overflow: hidden;
+  box-shadow: var(--ombre-legere);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.galerie-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--ombre-hover);
+}
+
+.galerie-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+   8. SECTION STATISTIQUES
+   -------------------------------------------------------------------------- */
+.stats-grille {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.stat-chiffre {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--rose-principal);
+}
+
+.stat-label {
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. SECTION APPEL À L'ACTION (CTA)
+   -------------------------------------------------------------------------- */
+.cta {
+  background: linear-gradient(135deg, var(--rose-principal), var(--rose-fonce));
+  color: var(--blanc);
+  text-align: center;
+  padding: 4.5rem 0;
+}
+
+.cta h2 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.cta p {
+  margin-bottom: 2rem;
+  opacity: 0.95;
+}
+
+.cta .btn-principal {
+  background: var(--blanc);
+  color: var(--rose-fonce);
+}
+
+.cta .btn-principal:hover {
+  background: var(--rose-clair);
+}
+
+/* --------------------------------------------------------------------------
+   10. PIED DE PAGE (FOOTER)
+   -------------------------------------------------------------------------- */
+.pied-page {
+  background: var(--texte-fonce);
+  color: #e5e7eb;
+  padding: 3rem 0 1.5rem;
+}
+
+.pied-contenu {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.pied-logo {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--blanc);
+  margin-bottom: 0.5rem;
+}
+
+.pied-slogan {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.pied-liens {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.pied-liens a {
+  color: #e5e7eb;
+  transition: color 0.2s ease;
+}
+
+.pied-liens a:hover {
+  color: var(--rose-principal);
+}
+
+.pied-copyright {
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  border-top: 1px solid #374151;
+  padding-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. BOUTON "RETOUR EN HAUT"
+   Caché par défaut, affiché en JavaScript quand on scrolle vers le bas.
+   -------------------------------------------------------------------------- */
+.retour-haut {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--rose-principal);
+  color: var(--blanc);
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  box-shadow: var(--ombre-hover);
+  display: none; /* affiché via JS (classe .visible) */
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+  z-index: 90;
+}
+
+.retour-haut.visible {
+  display: flex;
+}
+
+.retour-haut:hover {
+  background: var(--rose-fonce);
+}
+
+/* --------------------------------------------------------------------------
+   12. PETITE NOTIFICATION (message temporaire après une action)
+   -------------------------------------------------------------------------- */
+.notification {
+  position: fixed;
+  top: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--rose-fonce);
+  color: var(--blanc);
+  padding: 0.9rem 1.6rem;
+  border-radius: 10px;
+  box-shadow: var(--ombre-hover);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 200;
+}
+
+.notification.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   13. PAGE SERVICES : grille de services + section "pourquoi nous choisir"
+   -------------------------------------------------------------------------- */
+.page-entete {
+  background: var(--rose-clair);
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.page-entete h1 {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  margin-bottom: 0.8rem;
+}
+
+.page-entete p {
+  color: #4b5563;
+  max-width: 55ch;
+  margin: 0 auto;
+}
+
+.services-grille {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.8rem;
+}
+
+.carte-service {
+  padding: 0;
+  overflow: hidden;
+}
+
+.carte-service img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.carte-service .carte-contenu {
+  padding: 1.8rem 1.8rem 2.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   14. PAGE CONTACT
+   -------------------------------------------------------------------------- */
+.contact-grille {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.contact-infos .carte {
+  text-align: left;
+  margin-bottom: 1.2rem;
+}
+
+.formulaire {
+  background: var(--blanc);
+  border-radius: var(--rayon-arrondi);
+  padding: 2.2rem;
+  box-shadow: var(--ombre-legere);
+}
+
+.champ {
+  margin-bottom: 1.3rem;
+}
+
+.champ label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+}
+
+.champ input,
+.champ textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.champ input:focus,
+.champ textarea:focus {
+  outline: none;
+  border-color: var(--rose-principal);
+}
+
+/* --------------------------------------------------------------------------
+   15. RESPONSIVE - TABLETTE (écrans <= 900px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-boutons {
+    justify-content: center;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .cartes-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .galerie-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .services-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-grille {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grille {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   16. RESPONSIVE - MOBILE (écrans <= 640px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .menu-toggle {
+    display: flex;
+  }
+
+  .nav-liens {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--blanc);
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    max-height: 0;
+    overflow: hidden;
+    border-bottom: 1px solid var(--rose-clair);
+    transition: max-height 0.3s ease;
+  }
+
+  .nav-liens.ouvert {
+    max-height: 300px;
+  }
+
+  .nav-liens a,
+  .nav-liens .btn {
+    width: 100%;
+    text-align: center;
+    padding: 1rem 0;
+  }
+
+  .pied-contenu {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pied-liens {
+    justify-content: center;
+  }
+}
